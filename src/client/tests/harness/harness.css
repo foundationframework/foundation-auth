@@ -1,0 +1,193 @@
+/* The demo harness chrome.
+ *
+ * Token-only, like every other surface in this package: the harness names design-system
+ * custom properties and nothing else. The design system's own stylesheet carries the
+ * tokens for the light and the dark mode, the density modes and the high-contrast mode, so
+ * the harness follows the theme without a single rule of its own.
+ */
+
+.ottili-harness {
+  min-block-size: 100vh;
+  font-family: var(--ottili-font-sans);
+  font-size: var(--ottili-type-body-size);
+  line-height: var(--ottili-type-body-line);
+  color: var(--ottili-color-text-primary);
+  background: var(--ottili-color-surface-canvas);
+}
+
+.ottili-harness__bar {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: var(--ottili-zindex-sticky);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--ottili-space-snug);
+  padding: var(--ottili-space-base) var(--ottili-space-page);
+  background: var(--ottili-color-surface-raised);
+  border-block-end: var(--ottili-focus-width) solid var(--ottili-color-border-subtle);
+}
+
+.ottili-harness__bar label {
+  display: inline-flex;
+  flex-direction: column;
+  gap: var(--ottili-space-hair);
+  font-size: var(--ottili-type-caption-size);
+  line-height: var(--ottili-type-caption-line);
+  color: var(--ottili-color-text-secondary);
+}
+
+.ottili-harness__bar select,
+.ottili-harness__bar button {
+  min-block-size: var(--ottili-space-control-height);
+  padding: var(--ottili-space-hair) var(--ottili-space-snug);
+  border: var(--ottili-focus-width) solid var(--ottili-color-border-default);
+  border-radius: var(--ottili-radius-sm);
+  background: var(--ottili-color-surface-raised);
+  color: var(--ottili-color-text-primary);
+  font-family: var(--ottili-font-sans);
+  font-size: var(--ottili-type-body-size);
+}
+
+.ottili-harness__bar button {
+  cursor: pointer;
+}
+
+.ottili-harness__bar :is(select, button):focus-visible {
+  outline: var(--ottili-focus-width) var(--ottili-focus-style) var(--ottili-color-focus-ring);
+  outline-offset: var(--ottili-focus-offset);
+}
+
+.ottili-harness__badge {
+  margin-inline-start: auto;
+  padding: var(--ottili-space-hair) var(--ottili-space-snug);
+  border-radius: var(--ottili-radius-lg);
+  background: var(--ottili-color-fill-neutral);
+  color: var(--ottili-color-text-secondary);
+  font-family: var(--ottili-font-mono);
+  font-size: var(--ottili-type-mono-size);
+  line-height: var(--ottili-type-mono-line);
+}
+
+.ottili-harness__intro {
+  margin: 0;
+  padding: var(--ottili-space-page) var(--ottili-space-page) 0;
+  max-inline-size: 72ch;
+  color: var(--ottili-color-text-secondary);
+}
+
+.ottili-harness__intro h1 {
+  margin: 0 0 var(--ottili-space-snug);
+  font-size: var(--ottili-type-h1-size);
+  line-height: var(--ottili-type-h1-line);
+  font-weight: var(--ottili-type-h1-weight);
+}
+
+.ottili-harness__facts {
+  margin: var(--ottili-space-base) var(--ottili-space-page) 0;
+  padding: var(--ottili-space-base);
+  border: var(--ottili-focus-width) solid var(--ottili-color-border-subtle);
+  border-radius: var(--ottili-radius-md);
+  background: var(--ottili-color-surface-raised);
+}
+
+.ottili-harness__facts h2 {
+  margin: 0 0 var(--ottili-space-snug);
+  font-size: var(--ottili-type-h3-size);
+  line-height: var(--ottili-type-h3-line);
+  font-weight: var(--ottili-type-h3-weight);
+}
+
+.ottili-harness__fact-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr));
+  gap: var(--ottili-space-snug);
+  margin: 0;
+}
+
+.ottili-harness__fact {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ottili-space-hair);
+  min-inline-size: 0;
+}
+
+.ottili-harness__fact dt {
+  font-size: var(--ottili-type-caption-size);
+  line-height: var(--ottili-type-caption-line);
+  color: var(--ottili-color-text-secondary);
+}
+
+.ottili-harness__fact dd {
+  margin: 0;
+  font-family: var(--ottili-font-mono);
+  font-size: var(--ottili-type-mono-size);
+  line-height: var(--ottili-type-mono-line);
+  color: var(--ottili-color-text-primary);
+  overflow-wrap: anywhere;
+}
+
+.ottili-harness__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr));
+  gap: var(--ottili-space-base);
+  padding: var(--ottili-space-page);
+}
+
+.ottili-harness__card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ottili-space-snug);
+  padding: var(--ottili-space-base);
+  border: var(--ottili-focus-width) solid var(--ottili-color-border-subtle);
+  border-radius: var(--ottili-radius-md);
+  background: var(--ottili-color-surface-raised);
+}
+
+.ottili-harness__card:focus-visible {
+  outline: var(--ottili-focus-width) var(--ottili-focus-style) var(--ottili-color-focus-ring);
+  outline-offset: var(--ottili-focus-offset);
+}
+
+.ottili-harness__card[hidden] {
+  display: none;
+}
+
+.ottili-harness__card h2 {
+  margin: 0;
+  font-size: var(--ottili-type-h3-size);
+  line-height: var(--ottili-type-h3-line);
+  font-weight: var(--ottili-type-h3-weight);
+}
+
+.ottili-harness__state {
+  align-self: flex-start;
+  padding: var(--ottili-space-hair) var(--ottili-space-snug);
+  border-radius: var(--ottili-radius-lg);
+  background: var(--ottili-color-fill-neutral);
+  color: var(--ottili-color-text-secondary);
+  font-family: var(--ottili-font-mono);
+  font-size: var(--ottili-type-mono-size);
+}
+
+.ottili-harness__hint {
+  margin: 0;
+  color: var(--ottili-color-text-muted);
+  font-size: var(--ottili-type-small-size);
+  line-height: var(--ottili-type-small-line);
+}
+
+.ottili-harness__demo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ottili-space-snug);
+}
+
+.ottili-harness__visually-hidden {
+  position: absolute;
+  inline-size: var(--ottili-space-tight);
+  block-size: var(--ottili-space-tight);
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

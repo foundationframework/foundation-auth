@@ -1,0 +1,198 @@
+/* @ottili/foundation-auth — the browser auth client's own surfaces.
+ *
+ * Token-only: every value below is a design-system custom property. The file names no
+ * colour, no spacing and no size of its own, so the design system decides how the auth
+ * surfaces look. Light and dark, the density modes and the high-contrast mode are the
+ * design system's business: it re-emits the tokens per `data-ottili-*` attribute, and this
+ * file never branches on the theme.
+ *
+ * The class names are the ones the components in `./components` render:
+ * `ottili-auth-shell`, `ottili-auth-button`, `ottili-auth-heading`, `ottili-idle-warning`,
+ * `ottili-cross-tab-banner`, `ottili-policy-error`, `ottili-step-up` and
+ * `ottili-company-switcher`.
+ *
+ * Accessibility: every control is at least `--ottili-space-touch-target` high and wide,
+ * the focus ring is the design system's own focus tokens, and the surfaces keep their
+ * meaning in forced-colours mode because the state is carried by `role`, `aria-*` and the
+ * text, never by a colour alone.
+ */
+
+.ottili-auth-shell {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ottili-space-base);
+  padding: var(--ottili-space-page);
+  background: var(--ottili-color-surface-canvas);
+  color: var(--ottili-color-text-primary);
+  font-family: var(--ottili-font-sans);
+  font-size: var(--ottili-type-body-size);
+  line-height: var(--ottili-type-body-line);
+}
+
+.ottili-auth-shell__sign-in {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--ottili-space-snug);
+}
+
+.ottili-auth-heading {
+  margin: 0;
+  font-size: var(--ottili-type-h2-size);
+  line-height: var(--ottili-type-h2-line);
+  font-weight: var(--ottili-type-h2-weight);
+  color: var(--ottili-color-text-primary);
+}
+
+.ottili-auth-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-block-size: var(--ottili-space-touch-target);
+  min-inline-size: var(--ottili-space-touch-target);
+  padding: var(--ottili-space-tight) var(--ottili-space-base);
+  border: var(--ottili-focus-width) solid var(--ottili-color-border-default);
+  border-radius: var(--ottili-radius-sm);
+  background: var(--ottili-color-surface-raised);
+  color: var(--ottili-color-text-primary);
+  font-family: var(--ottili-font-sans);
+  font-size: var(--ottili-type-body-size);
+  line-height: var(--ottili-type-body-line);
+  text-align: center;
+  cursor: pointer;
+}
+
+.ottili-auth-button:hover:not(:disabled) {
+  background: var(--ottili-color-surface-hover);
+}
+
+.ottili-auth-button--primary {
+  border-color: var(--ottili-color-border-brand);
+  background: var(--ottili-color-fill-brand);
+  color: var(--ottili-color-text-on-fill);
+}
+
+.ottili-auth-button:disabled,
+.ottili-auth-button[aria-busy='true'] {
+  border-color: var(--ottili-color-border-subtle);
+  background: var(--ottili-color-fill-neutral);
+  color: var(--ottili-color-text-muted);
+  cursor: not-allowed;
+}
+
+.ottili-auth-button[aria-busy='true'] {
+  cursor: progress;
+}
+
+.ottili-auth-button:focus-visible,
+.ottili-company-switcher__list:focus-visible,
+.ottili-company-switcher__item:focus-visible {
+  outline: var(--ottili-focus-width) var(--ottili-focus-style) var(--ottili-color-focus-ring);
+  outline-offset: var(--ottili-focus-offset);
+}
+
+.ottili-idle-warning,
+.ottili-cross-tab-banner,
+.ottili-policy-error {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ottili-space-snug);
+  padding: var(--ottili-space-base);
+  border: var(--ottili-focus-width) solid var(--ottili-color-border-subtle);
+  border-radius: var(--ottili-radius-md);
+  background: var(--ottili-color-surface-raised);
+  color: var(--ottili-color-text-primary);
+  box-shadow: var(--ottili-elevation-raised);
+}
+
+.ottili-idle-warning__actions,
+.ottili-policy-error__actions,
+.ottili-step-up__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ottili-space-snug);
+}
+
+.ottili-policy-error {
+  border-color: var(--ottili-color-border-danger);
+  background: var(--ottili-color-fill-danger-subtle);
+  color: var(--ottili-color-text-primary);
+}
+
+.ottili-step-up {
+  position: fixed;
+  inset-block-start: 50%;
+  inset-inline-start: 50%;
+  transform: translate(-50%, -50%);
+  z-index: var(--ottili-zindex-modal);
+  display: flex;
+  flex-direction: column;
+  gap: var(--ottili-space-snug);
+  max-inline-size: calc(100% - (2 * var(--ottili-space-page)));
+  padding: var(--ottili-space-base);
+  border: var(--ottili-focus-width) solid var(--ottili-color-border-subtle);
+  border-radius: var(--ottili-radius-md);
+  background: var(--ottili-color-surface-overlay);
+  box-shadow: var(--ottili-elevation-overlay);
+  color: var(--ottili-color-text-primary);
+}
+
+.ottili-company-switcher {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ottili-space-snug);
+  padding: var(--ottili-space-base);
+  border: var(--ottili-focus-width) solid var(--ottili-color-border-subtle);
+  border-radius: var(--ottili-radius-md);
+  background: var(--ottili-color-surface-raised);
+  color: var(--ottili-color-text-primary);
+}
+
+.ottili-company-switcher__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border: var(--ottili-focus-width) solid var(--ottili-color-border-subtle);
+  border-radius: var(--ottili-radius-sm);
+}
+
+.ottili-company-switcher__item {
+  display: flex;
+  align-items: center;
+  min-block-size: var(--ottili-space-touch-target);
+  padding: var(--ottili-space-tight) var(--ottili-space-snug);
+  cursor: pointer;
+}
+
+.ottili-company-switcher__item.is-focused {
+  background: var(--ottili-color-surface-selected);
+}
+
+.ottili-company-switcher__item.is-current {
+  font-weight: var(--ottili-type-body-weight);
+}
+
+.ottili-company-switcher__error {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--ottili-space-snug);
+  color: var(--ottili-color-text-danger);
+}
+
+/* Forced colours: the system paints the surfaces, so the borders have to survive it. */
+@media (forced-colors: active) {
+  .ottili-auth-button,
+  .ottili-idle-warning,
+  .ottili-cross-tab-banner,
+  .ottili-policy-error,
+  .ottili-company-switcher,
+  .ottili-company-switcher__list {
+    border-color: ButtonBorder;
+  }
+
+  .ottili-company-switcher__item.is-focused {
+    background: Highlight;
+    color: HighlightText;
+  }
+}

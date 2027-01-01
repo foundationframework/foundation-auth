@@ -1,0 +1,75 @@
+{
+  "name": "@ottili/foundation-auth",
+  "version": "3.0.0-alpha.1",
+  "description": "Ottili Foundation v2 — foundation-auth (D0 package skeleton)",
+  "license": "Apache-2.0",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    "./session": {
+      "types": "./dist/session.d.ts",
+      "import": "./dist/session.js"
+    },
+    "./pkce": {
+      "types": "./dist/pkce.d.ts",
+      "import": "./dist/pkce.js"
+    },
+    "./navigation": {
+      "types": "./dist/navigation.d.ts",
+      "import": "./dist/navigation.js"
+    },
+    "./enterprise-states": {
+      "types": "./dist/enterprise-states.d.ts",
+      "import": "./dist/enterprise-states.js"
+    },
+    "./session-cookie": {
+      "types": "./dist/session-cookie.d.ts",
+      "import": "./dist/session-cookie.js"
+    },
+    "./client": {
+      "types": "./dist/client/index.d.ts",
+      "import": "./dist/client/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "ottili": {
+    "layer": "foundation",
+    "runtime": [
+      "B",
+      "N",
+      "S",
+      "T"
+    ],
+    "runtime_proven_by_d0_consumers": [
+      "N",
+      "S"
+    ],
+    "version_group": "3.0.0-alpha.1",
+    "stage": "D0"
+  },
+  "scripts": {
+    "build": "node ../../tooling/workspace/build-package.mjs",
+    "clean": "node -e \"require('node:fs').rmSync('dist',{recursive:true,force:true})\""
+  },
+  "dependencies": {
+    "@ottili/foundation-contracts": "3.0.0-alpha.1",
+    "@ottili/foundation-core": "3.0.0-alpha.1"
+  },
+  "peerDependencies": {
+    "react": "^18.3.0 || ^19.0.0"
+  },
+  "devDependencies": {
+    "react": "catalog:",
+    "typescript": "5.7.2"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/foundationframework/foundation-auth.git"
+  }
+}

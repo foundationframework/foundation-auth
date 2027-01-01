@@ -1,0 +1,77 @@
+<!doctype html>
+<!-- truth:allow-german-file — this page renders the product's German catalogue, the
+     strings the shipped catalogues hold. The chrome around them is English. -->
+<html lang="de" data-ottili-theme="ottili" data-ottili-mode="light" data-ottili-density="default" data-ottili-contrast="default">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>foundation-auth client harness</title>
+    <!-- The design system: the tokens every surface of this page is drawn with. -->
+    <link rel="stylesheet" href="../../../../../foundation-ui/src/styles.css" />
+    <!-- The auth client's own surfaces. -->
+    <link rel="stylesheet" href="../../auth.css" />
+    <link rel="stylesheet" href="./harness.css" />
+  </head>
+  <body>
+    <div class="ottili-harness">
+      <header class="ottili-harness__bar" lang="en">
+        <label for="mode">
+          Theme
+          <select id="mode">
+            <option value="default">light</option>
+            <option value="dark">dark</option>
+          </select>
+        </label>
+        <label for="density">
+          Density
+          <select id="density">
+            <option value="default">default</option>
+            <option value="compact">compact</option>
+            <option value="spacious">spacious</option>
+          </select>
+        </label>
+        <label for="contrast">
+          Contrast
+          <select id="contrast">
+            <option value="default">default</option>
+            <option value="high">high</option>
+          </select>
+        </label>
+        <label for="component">
+          Component
+          <select id="component"></select>
+        </label>
+        <label for="state">
+          State
+          <select id="state"></select>
+        </label>
+        <button id="reset" type="button">Reset</button>
+        <span class="ottili-harness__badge" id="status" role="status" aria-live="polite">ready</span>
+      </header>
+
+      <main id="main">
+        <div class="ottili-harness__intro" lang="en">
+          <h1>foundation-auth client harness</h1>
+          <p>
+            Every surface of the browser auth client, in every state the component contract
+            names. The markup is rendered by the real components, the values are computed by
+            the real client modules, and the translations come from the shipped catalogues.
+          </p>
+        </div>
+
+        <section class="ottili-harness__facts" aria-labelledby="facts-title" lang="en">
+          <h2 id="facts-title">Values the client computed</h2>
+          <dl class="ottili-harness__fact-grid">
+            <!-- ottili:harness-facts -->
+          </dl>
+        </section>
+
+        <section class="ottili-harness__grid" id="grid" aria-label="Auth client surfaces by state">
+          <!-- ottili:harness-states -->
+        </section>
+      </main>
+    </div>
+
+    <script type="module" src="./harness.js"></script>
+  </body>
+</html>
