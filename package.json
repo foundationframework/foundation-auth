@@ -51,7 +51,7 @@
     "stage": "D0"
   },
   "scripts": {
-    "build": "node ../../tooling/workspace/build-package.mjs",
+    "build": "node scripts/build-package.mjs",
     "clean": "node -e \"require('node:fs').rmSync('dist',{recursive:true,force:true})\""
   },
   "dependencies": {
@@ -62,8 +62,11 @@
     "react": "^18.3.0 || ^19.0.0"
   },
   "devDependencies": {
-    "react": "catalog:",
-    "typescript": "5.7.2"
+    "react": "^19.3.0",
+    "typescript": "5.7.2",
+    "@types/node": "22.10.2",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.0.1"
   },
   "publishConfig": {
     "access": "public"
